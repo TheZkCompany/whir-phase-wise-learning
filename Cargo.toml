@@ -1,0 +1,26 @@
+[package]
+name = "learning"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Field arithmetic: the mathematical foundation of WHIR
+# ark-ff provides field traits (Field, FftField, PrimeField)
+ark-ff = { version = "0.5", features = ["std"] }
+
+# Concrete field implementation: BN254's scalar field Fr
+# Fr has characteristic p ≈ 2^254, and crucially: TWO_ADICITY = 28
+# meaning F has a multiplicative subgroup of size up to 2^28
+ark-bn254 = "0.5"
+
+# Serialization (used in Fiat-Shamir / transcript)
+ark-serialize = "0.5"
+
+# Standard utilities: RNG, timing, UniformRand
+ark-std = { version = "0.5", features = ["std"] }
+
+# SHA-256 for Merkle tree leaf/node hashing
+sha2 = "0.10"
+
+# General-purpose RNG
+rand = "0.8"
